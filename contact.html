@@ -14,18 +14,6 @@
 
 
 <style>
-:root{
---primary:#198754;
---secondary:#146c43;
---dark:#0f172a;
---light:#f8f9fa;
-}
-
-body{
-background:var(--light);
-}
-
-
 
 .hero{
 height:60vh;
@@ -47,15 +35,21 @@ font-weight:700;
 .form-card{
     background: #fff;
     padding: 35px;
-    border: 2px solid #198754; /* Green Border */
+    border:2px solid #7FB3D5;
     border-radius: 15px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+box-shadow:0 10px 25px rgba(127,179,213,.15);
     transition: all 0.3s ease;
 }
 
+.contact-card:hover,
 .form-card:hover{
-    transform: translateY(-3px);
-    box-shadow: 0 12px 35px rgba(0,0,0,0.18);
+transform:translateY(-10px);
+background:linear-gradient(
+145deg,
+#E3F2FD,
+#EFE6FF
+);
+box-shadow:0 20px 40px rgba(127,179,213,.25);
 }
 
 .form-card h3{
@@ -64,19 +58,22 @@ font-weight:700;
     text-align: center;
 }
 
-.custom-input{
+/* .custom-input{
     border: 1px solid #ced4da;
     border-radius: 10px;
     padding: 12px 15px;
     transition: all 0.3s ease;
+} */
+ .custom-input{
+border:1px solid #d6e4f0;
+border-radius:12px;
+padding:14px;
 }
 
 .custom-input:focus{
-    border-color: #198754;
-    box-shadow: 0 0 10px rgba(25,135,84,0.25);
+border-color:#7FB3D5;
+box-shadow:0 0 12px rgba(127,179,213,.25);
 }
-
-
 
 .contact-card:hover{
 transform:translateY(-8px);
@@ -84,36 +81,53 @@ transform:translateY(-8px);
 
 .contact-card i{
 font-size:40px;
-color:var(--primary);
+color:#7FB3D5;
 margin-bottom:15px;
+transition:.4s;
 }
 
+.contact-card:hover i{
+color:#B8A4E3;
+transform:scale(1.15);
+}
+.contact-title{
+background:linear-gradient(
+90deg,
+#7FB3D5,
+#B8A4E3
+);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+font-weight:800;
+}
 .custom-input{
 border-radius:12px;
 padding:14px;
 }
 
-.custom-input:focus{
-border-color:var(--primary);
-box-shadow:none;
-}
-
 .btn-custom{
-background:var(--primary);
+background:linear-gradient(
+135deg,
+#7FB3D5,
+#B8A4E3
+);
 color:white;
+border:none;
 padding:12px 35px;
-border-radius:20px;
+border-radius:25px;
+font-weight:600;
 }
 
 .btn-custom:hover{
-background:var(--secondary);
+transform:translateY(-3px);
+box-shadow:0 10px 20px rgba(127,179,213,.3);
 color:white;
 }
 
 .map-card{
-overflow:hidden;
 border-radius:20px;
-box-shadow:0 10px 25px rgba(0,0,0,.08);
+overflow:hidden;
+box-shadow:0 15px 35px rgba(127,179,213,.2);
 }
 .map-card{
     overflow: hidden;
@@ -124,40 +138,41 @@ box-shadow:0 10px 25px rgba(0,0,0,.08);
 .map-card iframe{
     display: block;
 }
-.footer-section{
-background:#0f172a;
-color:white;
-padding:60px 0 20px;
-}
 
-.social-icons i{
-font-size:20px;
-margin-right:15px;
-}
 
 .accordion-button:not(.collapsed){
-background:#198754;
+background:linear-gradient(
+135deg,
+#7FB3D5,
+#B8A4E3
+);
 color:white;
-}
-#topBtn{
-position:fixed;
-bottom:20px;
-right:20px;
-display:none;
-background:#198754;
-color:white;
-border:none;
-width:50px;
-height:50px;
-border-radius:50%;
-cursor:pointer;
-font-size:20px;
-z-index:999;
-box-shadow:0 5px 15px rgba(0,0,0,.3);
 }
 
-#topBtn:hover{
-background:#146c43;
+.accordion-button:focus{
+box-shadow:none;
+}
+/* amimation */
+.reveal{
+opacity:0;
+transform:translateY(60px);
+transition:all .8s ease;
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(50px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
 }
 </style>
 </head>
@@ -169,7 +184,7 @@ background:#146c43;
 <div class="container">
 
 <a class="navbar-brand" href="home.html">
-<i class="fa-solid fa-bridge-water text-success"></i>
+<i class="fa-solid fa-bridge-water "></i>
 Amazing Bridges
 </a>
 
@@ -225,14 +240,14 @@ Categories
 
 <div class="container py-5">
 
-<div class="text-center mb-5">
-<h2 class="text-success">Get In Touch</h2>
+<div class="text-center mb-5 reveal">
+<h2 class="contact-title">Get In Touch</h2>
 <p>We would love to hear your feedback about Amazing Bridges.</p>
 </div>
 
 <div class="row g-4 mb-5">
 
-<div class="col-md-4">
+<div class="col-md-4 reveal">
 <div class="contact-card text-center h-100">
 <i class="fa-solid fa-location-dot"></i>
 <h4>Address</h4>
@@ -240,7 +255,7 @@ Categories
 </div>
 </div>
 
-<div class="col-md-4">
+<div class="col-md-4 reveal">
 <div class="contact-card text-center h-100">
 <i class="fa-solid fa-envelope"></i>
 <h4>Email</h4>
@@ -248,7 +263,7 @@ Categories
 </div>
 </div>
 
-<div class="col-md-4">
+<div class="col-md-4 reveal">
 <div class="contact-card text-center h-100">
 <i class="fa-solid fa-phone"></i>
 <h4>Phone</h4>
@@ -258,7 +273,7 @@ Categories
 
 </div>
 
-<div class="row g-4 mb-5">
+<div class="row g-4 mb-5 reveal">
 
     <!-- Contact Form Left Side -->
     <div class="col-lg-6">
@@ -286,7 +301,7 @@ Categories
     </div>
 
     <!-- Map Right Side -->
-    <div class="col-lg-6">
+    <div class="col-lg-6 ">
         <div class="map-card h-100">
             <iframe
                 src="https://www.google.com/maps?q=Karachi&output=embed"width="100%" height="100%"style="border:0; min-height:450px;">
@@ -298,8 +313,8 @@ Categories
 
 </div>
 
-<section class="container py-5">
-<h2 class="text-center text-success mb-4">Frequently Asked Questions</h2>
+<section class="container py-5 reveal">
+<h2 class="contact-title text-center mb-4">Frequently Asked Questions</h2>
 
 <div class="accordion" id="faq">
 
@@ -364,11 +379,12 @@ their history, architecture, and engineering marvels.
 <h5>Follow Us</h5>
 
 <div class="social-icons">
-<a href="#"><i class="fab fa-facebook-f"></i></a>
-<a href="#"><i class="fab fa-instagram"></i></a>
-<a href="#"><i class="fab fa-youtube"></i></a>
-<a href="#"><i class="fab fa-twitter"></i></a>
+<a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+<a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+<a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+<a href="https://www.youtube.com/"><i class="fab fa-twitter"></i></a>
 </div>
+
 
 <p class="mt-3">
 Email: info@amazingbridges.com
@@ -454,7 +470,27 @@ behavior:"smooth"
 });
 
 }
+// for animation
+function reveal(){
+let reveals=document.querySelectorAll(".reveal");
+
+for(let i=0;i<reveals.length;i++){
+
+let windowHeight=window.innerHeight;
+let elementTop=reveals[i].getBoundingClientRect().top;
+let revealPoint=100;
+
+if(elementTop < windowHeight - revealPoint){
+reveals[i].classList.add("active");
+}
+
+}
+}
+
+window.addEventListener("scroll",reveal);
+window.addEventListener("load",reveal);
 </script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>
