@@ -252,10 +252,11 @@ border:none;
 border-radius:25px;
 overflow:hidden;
 background:#fff;
-box-shadow:0 8px 25px rgba(0,0,0,0.12);
+box-shadow:0 10px 25px rgba(127,179,213,.15);
 transition:all .3s ease;
 position:relative;
-
+padding:0;
+border:2px solid #7FB3D5;
 }
 .bridge-img{
     height:250px;
@@ -287,6 +288,7 @@ rgba(255,255,255,.5),
 transparent
 );
 transition:.8s;
+z-index:1;
 }
 
 .bridge-card:hover::before{
@@ -294,123 +296,35 @@ left:100%;
 }
 
 .bridge-card:hover{
-transform:translateY(-5px);
-box-shadow:0 12px 35px rgba(0,0,0,0.18);
-background:#fff;
+box-shadow:0 20px 40px rgba(127,179,213,.25);
+transform:translateY(-10px);
+background:linear-gradient(
+145deg,
+#E3F2FD,
+#EFE6FF
+);
 }
 
 .btn-custom{
-background:#ffc107;
-color:#000;
+background:linear-gradient(
+135deg,
+#7FB3D5,
+#B8A4E3
+);
+color:white;
 border:none;
-border-radius:10px;
-padding:10px 25px;
+padding:12px 30px;
+border-radius:25px;
 font-weight:600;
-transition:.3s;
+transition:.4s;
 }
 
 .btn-custom:hover{
-background:#ffca2c;
-color:#000;
 transform:translateY(-3px);
-box-shadow:0 8px 15px rgba(0,0,0,.2);
-}
-/* footer */
-.footer-section{
-background:linear-gradient(135deg,#2C3E50,#5D7B99);
+box-shadow:0 10px 20px rgba(127,179,213,.3);
 color:white;
-padding:60px 0 20px;
-margin-top:50px;
 }
 
-.footer-section h4,
-.footer-section h5{
-margin-bottom:20px;
-font-weight:600;
-}
-
-.footer-links{
-list-style:none;
-padding:0;
-}
-
-.footer-links li{
-margin-bottom:10px;
-}
-
-.footer-links a{
-text-decoration:none;
- color:#dfe6e9;
-transition:0.3s;
-}
-
-.footer-links a:hover{
-color:#F8CBA6;
-padding-left:8px;
-}
-
-.social-icons a{
-display:inline-flex;
-justify-content:center;
-align-items:center;
-width:45px;
-height:45px;
-border-radius:50%;
-background:rgba(255,255,255,0.1);
-color:white;
-margin-right:10px;
-font-size:18px;
-transition:0.4s;
-text-decoration:none;
-}
-
-.social-icons a:hover{
-transform:translateY(-6px);
-background:#7FB3D5;
-  color:white;
-}
-
-.footer-section hr{
-border-color:rgba(255,255,255,0.2);
-}
-
-.footer-section p{
-color:#cbd5e1;
-}
-/* GALLERY */
-
-
-.gallery img{
-height:250px;
-object-fit:cover;
-border-radius:15px;
-transition:.4s;
-box-shadow:0 10px 25px rgba(0,0,0,.08);
-}
-.gallery-item img{
-width:100%;
-transition:.6s;
-}
-
-.gallery-item:hover img{
-transform:scale(1.15) ;
-}
-
-.gallery-overlay{
-position:absolute;
-inset:0;
-background:rgba(44,62,80,.75);
-display:flex;
-justify-content:center;
-align-items:center;
-color:white;
-opacity:0;
-transition:.4s;
-}
-
-.gallery-item:hover .gallery-overlay{
-opacity:1;
-}
 
 /* ==========================================
 ADVERTISEMENT
@@ -468,14 +382,17 @@ box-shadow:0 0 0 4px rgba(179,229,252,.5);
 /* ==========================================
 FOOTER
 ========================================== */
-
-.footer{
-background:#f5f5f3;
-border-top-left-radius:30px;
-border-top-right-radius:30px;
-padding:50px 0;
+.footer-section{
+background:linear-gradient(135deg,#2C3E50,#5D7B99);
+color:white;
+padding:60px 0 20px;
+margin-top:50px;
 }
 
+.footer-links li{
+margin-bottom:10px;
+list-style:none;
+}
 .footer-links a{
 color:var(--muted);
 text-decoration:none;
@@ -483,10 +400,55 @@ transition:.3s;
 }
 
 .footer-links a:hover{
-color:#E65100;
+color:#7FB3D5;
 padding-left:8px;
 }
+.social-icons a{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+width:45px;
+height:45px;
+border-radius:50%;
+background:linear-gradient(
+135deg,
+#7FB3D5,
+#B8A4E3
+);
+color:white;
+margin-right:10px;
+transition:.3s;
+text-decoration:none;
+}
 
+.social-icons a:hover{
+transform:translateY(-5px) scale(1.1);
+box-shadow:0 10px 20px rgba(127,179,213,.3);
+color:white;
+}
+
+.footer-badges span{
+display:inline-block;
+padding:8px 15px;
+border-radius:20px;
+background:linear-gradient(
+135deg,
+#7FB3D5,
+#B8A4E3
+);
+color:white;
+font-size:14px;
+margin-top:10px;
+}
+.footer-section h4,
+.footer-section h5{
+font-weight:700;
+}
+
+.footer-section hr{
+margin:25px 0;
+opacity:.2;
+}
 /* ==========================================
 ANIMATIONS
 ========================================== */
