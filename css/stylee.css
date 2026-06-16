@@ -251,15 +251,11 @@ BRIDGE CARDS
 border:none;
 border-radius:25px;
 overflow:hidden;
-box-shadow:0 10px 25px rgba(127,179,213,.15);
-background:linear-gradient(
-145deg,
-#ffffff,
-#f8fbff
-);
-transition:0.5s;
-
+background:#fff;
+box-shadow:0 8px 25px rgba(0,0,0,0.12);
+transition:all .3s ease;
 position:relative;
+
 }
 .bridge-img{
     height:250px;
@@ -298,31 +294,27 @@ left:100%;
 }
 
 .bridge-card:hover{
-transform:translateY(-12px);
-box-shadow:0 20px 40px rgba(0,0,0,0.15);
-background:var(--blue);
-transform:translateY(-12px);
-background:linear-gradient(
-145deg,
-#E3F2FD,
-#E8F5E9
-);
+transform:translateY(-5px);
+box-shadow:0 12px 35px rgba(0,0,0,0.18);
+background:#fff;
 }
 
 .btn-custom{
-    background:#FFE0B2;
-    border:none;
-    border-radius:30px;
-    padding:10px 25px;
-    font-weight:600;
-    transition:0.4s;
+background:#ffc107;
+color:#000;
+border:none;
+border-radius:10px;
+padding:10px 25px;
+font-weight:600;
+transition:.3s;
 }
 
 .btn-custom:hover{
-    transform:scale(1.05);
-    background:#ffd180;
+background:#ffca2c;
+color:#000;
+transform:translateY(-3px);
+box-shadow:0 8px 15px rgba(0,0,0,.2);
 }
-
 /* footer */
 .footer-section{
 background:linear-gradient(135deg,#2C3E50,#5D7B99);
