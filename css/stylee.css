@@ -325,6 +325,41 @@ box-shadow:0 10px 20px rgba(127,179,213,.3);
 color:white;
 }
 
+/* GALLERY */
+
+
+/* .gallery img{
+height:250px;
+object-fit:cover;
+border-radius:15px;
+border:2px solid #7FB3D5;
+transition:.4s;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+.gallery-item img{
+width:100%;
+transition:.6s;
+}
+
+.gallery-item:hover img{
+transform:scale(1.15) ;
+}
+
+.gallery-overlay{
+position:absolute;
+inset:0;
+background:rgba(44,62,80,.75);
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+opacity:0;
+transition:.4s;
+}
+
+.gallery-item:hover .gallery-overlay{
+opacity:1;
+} */
 
 /* ==========================================
 ADVERTISEMENT
