@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -7,552 +6,614 @@
 
 <title>Amazing Bridges</title>
 <script src="main.js"></script>
-
+<link rel="icon" type="image/png" href="image/logoo.jpg">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-<link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="css/stylee.css">
 
 <style>
-    .gallery img{
-height:250px;
-object-fit:cover;
-border-radius:15px;
-transition:.4s;
-box-shadow:0 10px 25px rgba(0,0,0,.08);
+/* === MAIN THEME COLORS (From your image) === */
+body{
+    background: #f8fafc;
+    color: #1e293b;
+    font-family: 'Segoe UI', sans-serif;
+    overflow-x: hidden;
 }
-h1{
-    background:linear-gradient(
-90deg,
-#7FB3D5,
-#B8A4E3
-);
--webkit-background-clip:text;
--webkit-text-fill-color:transparent;
-font-weight:800;
+.logo{
+  width:auto;
+    object-fit:contain;
+    height:65px;
+    margin-right:10px;
+    
+    transition:all .4s ease;
 }
 
-.error{
+.logo:hover{
+    transform:rotate(-5deg) scale(1.1);
+}
+/* === NAVBAR STYLE (Exactly like the image) === */
+.navbar{
+    background: linear-gradient(90deg,#0f172a,#1e293b,#0f172a);
+    backdrop-filter: blur(10px);
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 5px 30px rgba(0,0,0,.25);
+}
+
+
+.navbar-brand {
+    color: #ffffff !important;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.navbar-brand img {
+    max-height: 40px;
+    margin-right: 10px;
+}
+
+.nav-link{
+    color:#cbd5e1 !important;
+    text-transform:uppercase;
+    font-size:.9rem;
+    letter-spacing:1px;
+    transition:.4s;
+      position:relative;
+}
+
+/* Hover effect on navbar links like a modern design */
+.nav-link:hover, .nav-link.active {
+     color:#7dd3fc !important;
+    text-shadow:0 0 15px rgba(56,189,248,.5);
+        transform:translateY(-2px);
+
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+      background:linear-gradient(
+    135deg,
+    #38bdf8,
+    #1e293b
+    );
+
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.dropdown-menu {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+}
+
+.dropdown-menu{
+    background:#1e293b;
+    border:1px solid #334155;
+    border-radius:12px;
+    padding:8px;
+}
+
+.dropdown-item{
+    color:#cbd5e1;
+    border-radius:8px;
+    transition:.3s;
+}
+
+.dropdown-item:hover{
+    background:#334155;
+    color:#7dd3fc;
+}
+/* === CARD & HOVER ANIMATIONS === */
+.bridge-card{
+    background:#fff;
+    border:none;
+    border-radius:25px;
+    overflow:hidden;
+    transition:.5s;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+/* Smooth Bridge-lift elevation effect */
+.bridge-card:hover{
+    transform:translateY(-15px);
+    box-shadow:0 25px 50px rgba(56,189,248,.25);
+}
+.bridge-card i{
+    transition:.5s;
+}
+
+.bridge-card:hover i{
+    transform:scale(1.3) rotate(10deg);
+}
+
+.gallery img{
+    border-radius:20px;
+    transition:.6s;
+    cursor:pointer;
+}
+
+.gallery img:hover{
+    transform:scale(1.08);
+    box-shadow:0 25px 50px rgba(56,189,248,.35);
+}
+
+/* button animation */
+.btn{
+    transition:.4s;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+}
+/* === HEADINGS GRADIENT === */
+h2 {
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+} 
+
+/* === FEEDBACK FORM & INPUTS === */
+.error {
     border-color: #dc3545;
     animation: shake .4s;
 }
-#feedbackForm{
-    background:(
-145deg,
-#ffffff,
-#f8fbff
-);
-padding:40px;
-border-radius:20px;
-border:2px solid #7FB3D5;
-box-shadow:0 10px 25px rgba(127,179,213,.15);
-transition:.4s;
 
-}
-#feedbackform:hover{
-transform:translateY(-5px);
-box-shadow:0 20px 40px rgba(127,179,213,.25);
+#feedbackForm {
+    background: #ffffff;
+    padding: 35px;
+    border: 2px solid #cbd5e1;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(30, 41, 59, 0.05);
+    transition: all .4s ease;
 }
 
-
-.custom-input{
-border:2px solid #dce8f5;
-border-radius:12px;
-padding:12px;
-transition:.3s;
-background:#fff;
+#feedbackForm:hover {
+    transform: translateY(-5px);
+    border-color: #7dd3fc;
+    box-shadow: 0 20px 40px rgba(56, 189, 248, 0.12);
 }
 
-.custom-input:focus{
-border-color:#7FB3D5;
-box-shadow:0 0 15px rgba(127,179,213,.25);
-transform:translateY(-2px);
-outline:none;
+.custom-input {
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px;
+    transition: .3s;
 }
 
-.btn-custom{
-background:linear-gradient(
-135deg,
-#7FB3D5,
-#B8A4E3
-) !important;
-color:white !important;
-border:none !important;
-padding:12px 30px;
-border-radius:25px;
-font-weight:600;
-transition:.4s;
+.custom-input:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+    outline: none;
 }
 
-.btn-custom:hover{
-transform:translateY(-3px);
-box-shadow:0 10px 20px rgba(127,179,213,.3);
+.btn-custom {
+    background: linear-gradient(135deg, #1e293b, #334155);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 20px;
+    font-weight: 600;
+    transition: .4s;
 }
 
-@keyframes shake{
-    0%{transform:translateX(0);}
-    25%{transform:translateX(-5px);}
-    50%{transform:translateX(5px);}
-    75%{transform:translateX(-5px);}
-    100%{transform:translateX(0);}
+.btn-custom:hover {
+    background: linear-gradient(135deg, #38bdf8, #818cf8);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3);
+    color: white;
 }
-/* amimation */
+
+/* === ADVERTISEMENT BANNER === */
+.ad-card{
+    background:linear-gradient(
+    135deg,
+    #ffffff,
+    #eef6ff
+    );
+    border-radius:30px;
+    padding:50px;
+    transition:.5s;
+}
+
+.ad-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 25px 50px rgba(56,189,248,.2);
+}
+
+/* ===== PREMIUM FOOTER ===== */
+
+.footer-section{
+    background: linear-gradient(
+        135deg,
+        #0b1220 0%,
+        #111827 50%,
+        #1e293b 100%
+    );
+    color:#94a3b8;
+    padding:70px 0 25px;
+    position:relative;
+    overflow:hidden;
+    border-top:1px solid rgba(125,211,252,.15);
+}
+
+.footer-section::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:2px;
+    background:linear-gradient(
+        90deg,
+        transparent,
+        #38bdf8,
+        #7dd3fc,
+        transparent
+    );
+}
+
+.footer-section h4,
+.footer-section h5{
+    color:#ffffff;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+.footer-section p{
+    color:#cbd5e1;
+    line-height:1.8;
+}
+
+/* Links */
+
+.footer-links li{
+    margin-bottom:12px;
+}
+
+.footer-links li a{
+    color:#94a3b8;
+    text-decoration:none;
+    transition:.4s ease;
+    display:inline-block;
+}
+
+.footer-links li a:hover{
+    color:#7dd3fc;
+    transform:translateX(10px);
+}
+
+/* Social Icons */
+
+.social-icons a{
+    width:45px;
+    height:45px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:50%;
+    color:#cbd5e1;
+    margin-right:12px;
+    transition:.4s ease;
+}
+
+.social-icons a:hover{
+    color:#fff;
+    background:#38bdf8;
+    transform:translateY(-6px) scale(1.1);
+    box-shadow:0 10px 25px rgba(56,189,248,.4);
+}
+
+/* Contact Info */
+
+.footer-section .fa-envelope,
+.footer-section .fa-location-dot,
+.footer-section .fa-globe{
+    color:#38bdf8;
+}
+
+/* Footer Badge */
+
+.footer-badges span{
+    display:inline-block;
+    margin-top:15px;
+    padding:10px 18px;
+    border-radius:50px;
+    background:rgba(56,189,248,.1);
+    border:1px solid rgba(56,189,248,.2);
+    color:#7dd3fc;
+}
+
+/* Divider */
+
+.footer-section hr{
+    border-color:rgba(255,255,255,.1);
+    margin:35px 0 20px;
+}
+
+/* Copyright */
+
+.footer-section .text-center p{
+    color:#94a3b8;
+    font-size:.95rem;
+    letter-spacing:.5px;
+}
+
+.footer-section .text-center p:hover{
+    color:#7dd3fc;
+    transition:.3s;
+}
+
+
+/* === ANIMATIONS === */
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+
 .reveal{
-opacity:0;
-transform:translateY(60px);
-transition:all .8s ease;
+    opacity:0;
+    transform:translateY(80px);
+    transition:all 1s ease;
 }
 
 .reveal.active{
-opacity:1;
-transform:translateY(0);
+    opacity:1;
+    transform:translateY(0);
 }
 
-@keyframes fadeUp{
-from{
-opacity:0;
-transform:translateY(50px);
+#topBtn{
+    background:linear-gradient(
+    135deg,
+    #38bdf8,
+    #1e293b
+    );
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    transition:.4s;
 }
-to{
-opacity:1;
-transform:translateY(0);
-}
+
+#topBtn:hover{
+    transform:scale(1.15);
 }
 </style>
 </head>
 
 <body>
 
-<!-- NAVBAR -->
-
 <nav class="navbar navbar-expand-lg sticky-top">
 <div class="container">
+    <a class="navbar-brand" href="home.html">
+        <img src="image/loogo.png" alt="Amazing Bridges Logo" class="logo">
+        Amazing Bridges
+    </a>
+    <button class="navbar-toggler btn-light" data-bs-toggle="collapse" data-bs-target="#navMenu"> 
+        <span class="navbar-toggler-icon"></span> 
+    </button>
 
-<a class="navbar-brand" href="home.html">
-<i class="fa-solid fa-bridge-water"></i>
-Amazing Bridges
-</a>
+    <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link active" href="home.html">Home</a></li>
+            <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle"
+       href="#"
+       data-bs-toggle="dropdown">
+       Categories
+    </a>
 
-<button class="navbar-toggler" data-bs-toggle="collapse"
-data-bs-target="#navMenu"> <span class="navbar-toggler-icon"></span> </button>
-
-<div class="collapse navbar-collapse" id="navMenu">
-
-<ul class="navbar-nav ms-auto">
-
-<li class="nav-item">
-<a class="nav-link active" href="home.html">Home</a>
+    <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="longest.html">Longest</a></li>
+        <li><a class="dropdown-item" href="tallest.html">Tallest</a></li>
+        <li><a class="dropdown-item" href="highest.html">Highest</a></li>
+        <li><a class="dropdown-item" href="oldest.html">Oldest</a></li>
+    </ul>
 </li>
-
-<li class="nav-item dropdown">
-<a class="nav-link dropdown-toggle"
-data-bs-toggle="dropdown" href="#">
-Categories
-</a>
-
-<ul class="dropdown-menu">
-<li><a class="dropdown-item" href="longest.html">Longest</a></li>
-<li><a class="dropdown-item" href="tallest.html">Tallest</a></li>
-<li><a class="dropdown-item" href="highest.html">Highest</a></li>
-<li><a class="dropdown-item" href="oldest.html">Oldest</a></li>
-</ul>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" href="gallery.html">Gallery</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" href="about.html">About</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" href="contact.html">Contact</a>
-</li>
-
-</ul>
-
-</div>
+            <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+    </div>
 </div>
 </nav>
 
-<!-- CAROUSEL -->
-
-<div id="bridgeCarousel"
-class="carousel slide carousel-fade"
-data-bs-ride="carousel">
-
+<div id="bridgeCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000" data-bs-pause="false">
 <div class="carousel-inner">
-
-<div class="carousel-item active">
-<img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?q=80&w=1200"
-class="d-block w-100">
-
-<div class="carousel-caption">
-<h1>World Amazing Bridges</h1>
-<p>Explore Engineering Wonders</p>
+    <div class="carousel-item active">
+        <img src="image/bailing.jpg" class="d-block w-100">
+        <div class="carousel-caption">
+            <h1 id="caption">World Amazing Bridges</h1>
+            <p>Explore Engineering Wonders</p>
+        </div>
+    </div>
+    <div class="carousel-item"><img src="image/Tianjin.jpg" class="d-block w-100"></div>
+    <div class="carousel-item"><img src="image/Danyang.jpg" class="d-block w-100"></div>
 </div>
-</div>
-
-<div class="carousel-item">
-<img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?q=80&w=1200"
-class="d-block w-100">
-</div>
-
-<div class="carousel-item">
-<img src="https://images.unsplash.com/photo-1465447142348-e9952c393450?q=80&w=1200"
-class="d-block w-100">
-</div>
-
-</div>
-
-<button class="carousel-control-prev"
-type="button"
-data-bs-target="#bridgeCarousel"
-data-bs-slide="prev">
-
-<span class="carousel-control-prev-icon"></span>
-
+<button class="carousel-control-prev" type="button" data-bs-target="#bridgeCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
 </button>
-
-<button class="carousel-control-next"
-type="button"
-data-bs-target="#bridgeCarousel"
-data-bs-slide="next">
-
-<span class="carousel-control-next-icon"></span>
-
+<button class="carousel-control-next" type="button" data-bs-target="#bridgeCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
 </button>
-
 </div>
-
-<!-- CATEGORY SECTION -->
 
 <section class="container py-5">
-
-<h2 class="section-title text-center reveal">
-Explore by Categories
-</h2>
-
-<div class="row g-4">
-
-<div class="col-md-6 col-lg-3 reveal">
-<div class="card bridge-card p-4 text-center">
-<i class="fa-solid fa-road fa-3x text-success"></i>
-<h5 class="mt-3">Longest</h5>
-</div>
-</div>
-
-<div class="col-md-6 col-lg-3 reveal">
-<div class="card bridge-card p-4 text-center">
-<i class="fa-solid fa-arrow-up fa-3x text-danger"></i>
-<h5 class="mt-3">Tallest</h5>
-</div>
-</div>
-
-<div class="col-md-6 col-lg-3 reveal">
-<div class="card bridge-card p-4 text-center">
-<i class="fa-solid fa-mountain fa-3x text-primary"></i>
-<h5 class="mt-3">Highest</h5>
-</div>
-</div>
-
-<div class="col-md-6 col-lg-3 reveal">
-<div class="card bridge-card p-4 text-center">
-<i class="fa-solid fa-clock fa-3x text-warning"></i>
-<h5 class="mt-3">Oldest</h5>
-</div>
-</div>
-
+<h2 class="section-title text-center reveal">Explore by Categories</h2>
+<div class="row g-4 py-4">
+    <div class="col-md-6 col-lg-3 reveal">
+        <div class="card bridge-card p-4 text-center">
+            <i class="fa-solid fa-road fa-3x text-success"></i>
+            <h5 class="mt-3">Longest</h5>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3 reveal">
+        <div class="card bridge-card p-4 text-center">
+            <i class="fa-solid fa-arrow-up fa-3x text-danger"></i>
+            <h5 class="mt-3">Tallest</h5>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3 reveal">
+        <div class="card bridge-card p-4 text-center">
+            <i class="fa-solid fa-mountain fa-3x text-primary"></i>
+            <h5 class="mt-3">Highest</h5>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3 reveal">
+        <div class="card bridge-card p-4 text-center">
+            <i class="fa-solid fa-clock fa-3x text-warning"></i>
+            <h5 class="mt-3">Oldest</h5>
+        </div>
+    </div>
 </div>
 </section>
-
-<!-- ADVERTISEMENT -->
 
 <section class="container py-5 reveal">
-
 <div class="ad-card text-center">
-
-<h3>Plan Your Trip</h3>
-
-<p>
-Book flights and bus tickets to visit
-famous bridges around the world.
-</p>
-
-<button class="btn btn-primary">
-Flights
-</button>
-
-<button class="btn btn-success">
-Bus Tickets
-</button>
-
+    <h3>Plan Your Trip</h3>
+    <p>Book flights and bus tickets to visit famous bridges around the world.</p>
+    <button class="btn btn-primary me-2">Flights</button>
+    <button class="btn btn-success">Bus Tickets</button>
 </div>
-
 </section>
-
-<!-- GALLERY -->
 
 <section class="container py-5 gallery">
-
-<h2 class="section-title text-center reveal">
-Gallery Preview
-</h2>
-
+<h2 class="section-title text-center reveal">Gallery Preview</h2>
 <div class="row g-4">
-
-<div class="col-md-4 reveal">
-<img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?q=80&w=1200"
-class="img-fluid">
+    <div class="col-md-4 reveal"><img src="image/Bang.jpg" class="img-fluid"></div>
+    <div class="col-md-4 reveal"><img src="image/Duge.jpg" class="img-fluid"></div>
+    <div class="col-md-4 reveal"><img src="image/Sidu.JPG" class="img-fluid"></div>
 </div>
-
-<div class="col-md-4 reveal">
-<img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?q=80&w=1200"
-class="img-fluid">
-</div>
-
-<div class="col-md-4 reveal">
-<img src="https://images.unsplash.com/photo-1465447142348-e9952c393450?q=80&w=1200"
-class="img-fluid">
-</div>
-
-</div>
-
 </section>
-<button id="topBtn">
-<i class="fa-solid fa-arrow-up"></i>
-</button>
 
-<!-- FEEDBACK -->
+<button id="topBtn"><i class="fa-solid fa-arrow-up"></i></button>
 
 <section class="container py-5 reveal">
-
 <div class="feedback">
-
-<h2 class="text-center mb-4">
-Feedback
-</h2>
-
-<form id="feedbackForm">
-
-    <input type="text"
-           id="name"
-           class="form-control custom-input mb-3"
-           placeholder="Name">
-
-    <input type="email"
-           id="email"
-           class="form-control custom-input mb-3"
-           placeholder="Email">
-
-    <textarea id="feedback"
-              class="form-control custom-input mb-3"
-              rows="4"
-              placeholder="Feedback"></textarea>
-
-    <button type="submit" class="btn btn-warning btn-custom">
-        Submit
-    </button>
-
-    <div id="message" class="mt-3"></div>
-
-</form>
-
+    <h2 class="text-center mb-4">Feedback</h2>
+    <form id="feedbackForm">
+        <input type="text" id="name" class="form-control custom-input mb-3" placeholder="Name">
+        <input type="email" id="email" class="form-control custom-input mb-3" placeholder="Email">
+        <textarea id="feedback" class="form-control custom-input mb-3" rows="4" placeholder="Feedback"></textarea>
+        <button type="submit" class="btn btn-custom">Submit</button>
+        <div id="message" class="mt-3"></div>
+    </form>
 </div>
-
 </section>
 
-
-<!-- FOOTER -->
 <footer class="footer-section">
-
 <div class="container">
-
-<div class="row g-4">
-
-<div class="col-lg-4">
-<h4>
-<i class="fa-solid fa-bridge-water me-2"></i>
-Amazing Bridges
-</h4>
-
-<p>
-Explore the world's most incredible bridges, their history,
-architecture, and engineering marvels.
-</p>
-
-<div class="footer-badges">
-<span><i class="fa-solid fa-globe"></i> Worldwide Bridges</span>
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <h4><i class="fa-solid fa-bridge-water me-2"></i>Amazing Bridges</h4>
+            <p>Explore the world's most incredible bridges, their history, architecture, and engineering marvels.</p>
+            <div class="footer-badges"><span><i class="fa-solid fa-globe"></i> Worldwide Bridges</span></div>
+        </div>
+        <div class="col-lg-4">
+            <h5><i class="fa-solid fa-link me-2"></i>Quick Links</h5>
+            <ul class="footer-links list-unstyled">
+                <li><a href="home.html"><i class="fa-solid fa-house me-2"></i>Home</a></li>
+                <li><a href="gallery.html"><i class="fa-solid fa-image me-2"></i>Gallery</a></li>
+                <li><a href="about.html"><i class="fa-solid fa-circle-info me-2"></i>About</a></li>
+                <li><a href="contact.html"><i class="fa-solid fa-envelope"></i> Contact</a></li>
+            </ul>
+        </div>
+        <div class="col-lg-4">
+            <h5><i class="fa-solid fa-share-nodes me-2"></i>Follow Us</h5>
+            <div class="social-icons mb-3">
+                <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p class="mb-1"><i class="fa-solid fa-envelope me-2"></i>info@amazingbridges.com</p>
+            <p><i class="fa-solid fa-location-dot me-2"></i>Karachi, Pakistan</p>
+        </div>
+    </div>
+    <hr class="bg-secondary">
+    <div class="text-center"><p class="mb-0">© 2026 Amazing Bridges | All Rights Reserved</p></div>
 </div>
-</div>
-
-<div class="col-lg-4">
-<h5><i class="fa-solid fa-link me-2"></i>Quick Links</h5>
-
-<ul class="footer-links">
-<li><a href="home.html"><i class="fa-solid fa-house"></i> Home</a></li>
-<li><a href="gallery.html"><i class="fa-solid fa-image"></i> Gallery</a></li>
-<li><a href="about.html"><i class="fa-solid fa-circle-info"></i> About</a></li>
-<li><a href="contact.html"><i class="fa-solid fa-envelope"></i> Contact</a></li>
-</ul>
-</div>
-
-<div class="col-lg-4">
-<h5><i class="fa-solid fa-share-nodes me-2"></i>Follow Us</h5>
-
-<div class="social-icons">
-<a href="https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2F"><i class="fab fa-facebook-f"></i></a>
-<a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
-<a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
-<a href="https://www.youtube.com/"><i class="fab fa-x-twitter"></i></a>
-</div>
-
-<p class="mt-4">
-<i class="fa-solid fa-envelope me-2"></i>
-info@amazingbridges.com
-</p>
-
-<p>
-<i class="fa-solid fa-location-dot me-2"></i>
-Karachi, Pakistan
-</p>
-</div>
-
-</div>
-
-<hr>
-
-<div class="text-center">
-<p class="mb-0">
-© 2026 Amazing Bridges | All Rights Reserved
-</p>
-</div>
-
-</div>
-
 </footer>
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
-
 $(document).ready(function(){
-
-$(".bridge-card").hover(function(){
-
-$(this).addClass("shadow-lg");
-
-},function(){
-
-$(this).removeClass("shadow-lg");
-
+    $(".bridge-card").hover(function(){
+        $(this).addClass("shadow-lg");
+    },function(){
+        $(this).removeClass("shadow-lg");
+    });
 });
 
+const myCarousel = document.querySelector('#bridgeCarousel');
+const carousel = new bootstrap.Carousel(myCarousel, {
+    interval: 3000,
+    ride: 'carousel'
 });
 
-document.getElementById("feedbackForm")
-.addEventListener("submit", function(e){
-
+document.getElementById("feedbackForm").addEventListener("submit", function(e){
     e.preventDefault();
-
     const name = document.getElementById("name");
     const email = document.getElementById("email");
     const feedback = document.getElementById("feedback");
     const msg = document.getElementById("message");
-
     let valid = true;
 
     [name,email,feedback].forEach(field=>{
         field.classList.remove("error","success");
     });
 
-    if(name.value.trim() === ""){
-        name.classList.add("error");
-        valid = false;
-    }else{
-        name.classList.add("success");
-    }
-
-    const emailPattern =
-    /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if(!emailPattern.test(email.value)){
-        email.classList.add("error");
-        valid = false;
-    }else{
-        email.classList.add("success");
-    }
-
-    if(feedback.value.trim().length < 10){
-        feedback.classList.add("error");
-        valid = false;
-    }else{
-        feedback.classList.add("success");
-    }
+    if(name.value.trim() === ""){ name.classList.add("error"); valid = false; }
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(!emailPattern.test(email.value)){ email.classList.add("error"); valid = false; }
+    if(feedback.value.trim().length < 10){ feedback.classList.add("error"); valid = false; }
 
     if(valid){
-        msg.innerHTML =
-        '<div class="alert alert-success">✅ Feedback submitted successfully!</div>';
-
+        msg.innerHTML = '<div class="alert alert-success">✅ Feedback submitted successfully!</div>';
         this.reset();
-
-        document.querySelectorAll(".success")
-        .forEach(el=>el.classList.remove("success"));
-    }
-    else{
-        msg.innerHTML =
-        '<div class="alert alert-danger">⚠ Please fill all fields correctly.</div>';
+    } else {
+        msg.innerHTML = '<div class="alert alert-danger">⚠ Please fill all fields correctly.</div>';
     }
 });
 
-
 window.onscroll=function(){
-
-if(document.documentElement.scrollTop>300){
-
-document.getElementById("topBtn").style.display="block";
-
-}
-else{
-
-document.getElementById("topBtn").style.display="none";
-
-}
-
+    if(document.documentElement.scrollTop>300){
+        document.getElementById("topBtn").style.display="block";
+    } else {
+        document.getElementById("topBtn").style.display="none";
+    }
 }
 
 document.getElementById("topBtn").onclick=function(){
-
-window.scrollTo({
-top:0,
-behavior:"smooth"
-});
-
+    window.scrollTo({top:0, behavior:"smooth"});
 }
 
-// for animation
 function reveal(){
-let reveals=document.querySelectorAll(".reveal");
-
-for(let i=0;i<reveals.length;i++){
-
-let windowHeight=window.innerHeight;
-let elementTop=reveals[i].getBoundingClientRect().top;
-let revealPoint=100;
-
-if(elementTop < windowHeight - revealPoint){
-reveals[i].classList.add("active");
+    let reveals=document.querySelectorAll(".reveal");
+    for(let i=0; i<reveals.length; i++){
+        let windowHeight=window.innerHeight;
+        let elementTop=reveals[i].getBoundingClientRect().top;
+        let revealPoint=100;
+        if(elementTop < windowHeight - revealPoint){
+            reveals[i].classList.add("active");
+        }
+    }
 }
-
-}
-}
-
 window.addEventListener("scroll",reveal);
 window.addEventListener("load",reveal);
-
 </script>
-
 </body>
 </html>
