@@ -31,10 +31,20 @@ display:block;
 }
 
 .about-hero h1{
-font-size:4rem;
-font-weight:800;
+font-size:4.5rem;
+font-weight:900;
+
+background:linear-gradient(
+135deg,
+#38bdf8,
+#1e293b
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+text-shadow:none;
 animation:fadeUp 1s ease forwards;
-text-shadow:0 5px 20px rgba(0,0,0,.3);
 }
 /* animation */
 
@@ -50,81 +60,182 @@ transform:translateY(0);
 }
 /* end animation */
 .section-title{
-font-weight:700;
+font-weight:800;
 margin-bottom:30px;
+
 background:linear-gradient(
-90deg,
-#7FB3D5,
-#B8A4E3
+135deg,
+#38bdf8,
+#1e293b
 );
+
 -webkit-background-clip:text;
 -webkit-text-fill-color:transparent;
 }
-
 .about-img{
+
 width:100%;
-border-radius:20px;
+border-radius:25px;
+
+border:3px solid #1e293b;
+
+transition:.6s;
 }
 
-.feature-card,.team-card,.tech-card,.cat-card{
+.about-img:hover{
+
+transform:scale(1.03);
+
+border-color:#38bdf8;
+
+box-shadow:
+0 20px 40px rgba(56,189,248,.25);
+}
+
+.feature-card,
+.team-card,
+.tech-card,
+.cat-card{
+
 border:none;
-border-radius:20px;
-transition:.4s;
+border-radius:25px;
+
 background:white;
-box-shadow:0 10px 25px rgba(127,179,213,.15);
+
+box-shadow:
+0 10px 30px rgba(15,23,42,.08);
+
+transition:.5s;
 }
 
 .feature-card:hover,
 .team-card:hover,
 .tech-card:hover,
 .cat-card:hover{
-transform:translateY(-10px);
-background:linear-gradient(
-145deg,
-#E3F2FD,
-#EFE6FF
-);
-box-shadow:0 20px 40px rgba(127,179,213,.25);
+
+transform:
+translateY(-12px)
+scale(1.03);
+
+background:white;
+
+box-shadow:
+0 25px 50px rgba(56,189,248,.20);
+
+border:1px solid rgba(56,189,248,.15);
 }
-.feature-card i{
-color:#7FB3D5;
-transition:.4s;
+
+ .feature-card i{
+
+color:#38bdf8;
+transition:.5s;
 }
 
 .feature-card:hover i{
-color:#B8A4E3;
-transform:scale(1.15);
+
+color:#1e293b;
+
+transform:
+scale(1.2);
 }
 
 .stats{
+
 background:linear-gradient(
 135deg,
-#7FB3D5,
-#B8A4E3
+#38bdf8,
+#1e293b
 );
+
 color:white;
 }
+.stats h1,
+.stats h2,
+.stats h3,
+.stats h4,
+.stats h5,
+.stats h6,
+.stats p{
 
+    background:none !important;
+
+    -webkit-text-fill-color:white !important;
+
+    color:white !important;
+}
 .team-img{
+
+width:120px;
+height:120px;
+
+border-radius:50%;
+
+border:4px solid #38bdf8;
+margin:auto;
+display:block;
+transition:.5s;
+}
+
+.team-card:hover .team-img{
+
+transform:scale(1.08);
+
+border-color:#1e293b;
+}
+/* .team-img{
 width:120px;
 height:120px;
 border-radius:50%;
 margin:auto;
 display:block;
-}
+} */
 .about-a{
     text-decoration: none;
     
 }
 .cta{
+
 background:linear-gradient(
 135deg,
-#7FB3D5,
-#B8A4E3
+#38bdf8,
+#1e293b
 );
+
 color:white;
-border-radius:25px;
-box-shadow:0 20px 40px rgba(127,179,213,.25);
+
+border-radius:30px;
+
+box-shadow:
+0 20px 50px rgba(56,189,248,.25);
+}
+.cta h1,
+.cta h2,
+.cta h3,
+.cta h4,
+.cta h5,
+.cta h6,
+.cta p{
+
+    background:none !important;
+
+    -webkit-text-fill-color:white !important;
+
+    color:white !important;
+}
+.cta .btn{
+
+border-radius:50px;
+transition:.5s;
+}
+
+.cta .btn:hover{
+
+transform:
+translateY(-5px)
+scale(1.05);
+
+box-shadow:
+0 15px 35px rgba(255,255,255,.25);
 }
 
 @keyframes fadeUp{
@@ -274,8 +385,8 @@ This project was created using HTML, CSS, JavaScript, jQuery and Bootstrap to pr
 <h2 class="section-title text-center">Meet Our Team</h2>
 <div class="row g-4 justify-content-center">
 <div class="col-md-4"><div class="card team-card shadow p-4 text-center"><img class="team-img" src="https://cdn-icons-png.flaticon.com/512/3135/3135789.png"><h4 class="mt-3">Marium Khan</h4><p>Lead Developer</p></div></div>
-<div class="col-md-4"><div class="card team-card shadow p-4 text-center"><img class="team-img" src="https://cdn-icons-png.flaticon.com/512/3135/3135789.png"><h4 class="mt-3">Voiza</h4><p>Research & Content Manager</p></div></div>
-<div class="col-md-4"><div class="card team-card shadow p-4 text-center"><img class="team-img" src="https://cdn-icons-png.flaticon.com/512/3135/3135768.png"><h4 class="mt-3">Saif Ullah</h4><p>Design & Documentation</p></div></div>
+<div class="col-md-4"><div class="card team-card shadow p-4 text-center"><img class="team-img" src="https://cdn-icons-png.flaticon.com/512/3135/3135789.png"><h4 class="mt-3">Voiza</h4><p>Research Manager</p></div></div>
+<div class="col-md-4"><div class="card team-card shadow p-4 text-center"><img class="team-img" src="https://cdn-icons-png.flaticon.com/512/3135/3135768.png"><h4 class="mt-3">Safi Ullah</h4><p>Documentation</p></div></div>
 </div>
 </section>
 
@@ -297,6 +408,7 @@ This project was created using HTML, CSS, JavaScript, jQuery and Bootstrap to pr
 <a href="home.html" class="btn btn-light px-4 py-2 fw-bold">Explore Now</a>
 </div>
 </section>
+
 <button id="topBtn">
 <i class="fa-solid fa-arrow-up"></i>
 </button>
